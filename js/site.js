@@ -251,6 +251,7 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (submitButton && submitButton.disabled) return;
     clearError();
 
     if (!form.reportValidity()) return;

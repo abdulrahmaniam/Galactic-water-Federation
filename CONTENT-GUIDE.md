@@ -14,7 +14,7 @@ Every page uses this link:
 https://discord.gg/REPLACE-ME
 ```
 
-It appears in the header CTA, the footer, the join section, and the final call to action. Use your editor's find-and-replace across the project (`Ctrl+Shift+F` in VS Code) and replace **all** of them with the real invite.
+It appears in the hero, the join section, the footer, and the page-level calls to action. Use your editor's find-and-replace across the project (`Ctrl+Shift+F` in VS Code) and replace **all** of them with the real invite.
 
 To check:
 
@@ -128,7 +128,7 @@ Every page already has:
 - Open Graph and Twitter card tags,
 - a 1200×630 share image,
 - descriptive visible headings,
-- JSON-LD for the organisation, website, page, and breadcrumbs,
+- JSON-LD for the organisation, website, and page, plus breadcrumbs on the inner pages,
 - FAQ structured data on `about.html` that matches the visible FAQ.
 
 Before launch:
@@ -165,11 +165,12 @@ If you replace them, update both the files and the `@font-face` block. Keep the 
 Keep these rules when editing:
 
 - “Galactic” is a metaphor. Do not turn the site into science fiction.
-- GWF is a Discord community, not a space agency, water utility, charity, or medical organisation.
+- GWF is a Discord community, not a space agency, water utility, or medical organisation.
 - Do not add a council, directorate, sector map, rank, secret audit, or invented title.
 - Do not add statistics, compliance percentages, awards, donations, or dates that are not real.
 - Do not give medical advice. Point people to a medical professional.
 - Do not claim partnerships, endorsements, or a legal entity that does not exist.
+- Keep the hosting-log sentence in `privacy.html` unless you know the host keeps no access logs.
 - Say “organizers” unless a person has agreed to be named.
 - Keep the directive exactly as written: **Drink your fluids, everyone.**
 - If something is unknown, write that it is unknown. That is allowed. Inventing it is not.
