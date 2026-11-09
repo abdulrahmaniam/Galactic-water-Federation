@@ -33,7 +33,8 @@ create index if not exists gwf_host_applications_created_at_idx
 alter table public.gwf_host_applications enable row level security;
 
 -- Remove every public privilege, then allow inserts only.
-revoke all on table public.gwf_host_applications from anon, authenticated;
+revoke all on table public.gwf_host_applications from public, anon, authenticated;
+grant usage on schema public to anon, authenticated;
 grant insert on table public.gwf_host_applications to anon, authenticated;
 
 drop policy if exists "host applications insert only"
