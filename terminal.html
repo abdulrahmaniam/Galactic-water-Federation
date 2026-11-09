@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winner matrix verification | Galactic Water Federation</title>
+<meta name="description" content="Cycle 218 hydration standings and secure winner matrix verification for the Galactic Water Federation.">
+<meta name="theme-color" content="#030b12">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23030b12'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%2379dbe6' stroke-width='1.3'/%3E%3Cpath d='M16 10.5c2.6 3.3 4.2 5.4 4.2 7.3a4.2 4.2 0 1 1-8.4 0c0-1.9 1.6-4 4.2-7.3Z' fill='%2379dbe6' fill-opacity='.3' stroke='%2379dbe6' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="water-field" id="water-field" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Galactic Water Federation, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
+        <path d="M20 3 34.5 11.4v17.2L20 37 5.5 28.6V11.4z" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M20 10.8c3.6 4.5 6 7.4 6 10.2a6 6 0 1 1-12 0c0-2.8 2.4-5.7 6-10.2Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <span class="brand-name">Galactic Water Federation</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"></button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="about.html">Mandate</a>
+      <a href="roster.html">Council</a>
+      <a href="engage.html">Engage</a>
+      <a href="terminal.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="shell page-head-grid">
+      <div>
+        <h1>Winner matrix verification</h1>
+        <p class="lead">Cycle 218 standings, certified at 02:40. Winners can decrypt their evolution rank with the key issued to their registry tag.</p>
+      </div>
+      <dl class="doc-meta">
+        <div><dt>Cycle</dt><dd>218</dd></div>
+        <div><dt>Round</dt><dd>IV</dd></div>
+        <div><dt>Certified</dt><dd>02:40</dd></div>
+        <div><dt>Sealed by</dt><dd>@slkdfj</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="standings-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="standings-title">Cycle 218 standings</h2>
+        <p>Top three fluid consumers for the current cycle round. Standings stay provisional until the round closes and the reserve is reconciled.</p>
+      </div>
+
+      <table class="standings">
+        <caption class="visually-hidden">Top three certified intake volumes for cycle 218, round IV</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Registry tag</th>
+            <th scope="col" class="hide-sm">Sector</th>
+            <th scope="col" class="num">Certified intake</th>
+            <th scope="col" class="num hide-sm">Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rank">01</td>
+            <td class="handle">@winner_one</td>
+            <td class="sector hide-sm">Sector 12, Cerulean</td>
+            <td class="intake num">9.8 L</td>
+            <td class="delta num hide-sm">+1.4</td>
+          </tr>
+          <tr>
+            <td class="rank">02</td>
+            <td class="handle">@winner_two</td>
+            <td class="sector hide-sm">Sector 4, Kepler Reach</td>
+            <td class="intake num">8.4 L</td>
+            <td class="delta num hide-sm">+0.7</td>
+          </tr>
+          <tr>
+            <td class="rank">03</td>
+            <td class="handle">@winner_three</td>
+            <td class="sector hide-sm">Sector 9, Outer Drift</td>
+            <td class="intake num">7.2 L</td>
+            <td class="delta num hide-sm">+0.3</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="standings-note">Intake is self-declared and checked against node telemetry. Ties are resolved by the Chief Volumetric Analyst, whose decision is final and has never been requested in writing.</p>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="terminal-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="terminal-title">Secure verification</h2>
+        <p>Enter the key issued to your registry tag. Decryption runs locally, allows five attempts and does not transmit the key.</p>
+      </div>
+
+      <div class="terminal">
+        <div class="term-bar">
+          <span>GWF secure terminal</span>
+          <span class="term-state">Session live</span>
+        </div>
+        <div class="term-body">
+          <div class="term-readouts">
+            <div class="term-line"><span>Node</span><b>ORBIT-7 / SEC-04</b></div>
+            <div class="term-line"><span>Session</span><b>0x7F3A.C21</b></div>
+            <div class="term-line"><span>Attempts</span><b data-attempts>05 / 05</b></div>
+            <div class="term-line"><span>Latency</span><b>12 ms</b></div>
+          </div>
+
+          <form id="key-form" autocomplete="off" novalidate>
+            <label class="key-prompt" for="key">Enter Secure Alphanumeric Verification Key</label>
+            <div class="key-row">
+              <input id="key" name="key" type="text" maxlength="24" required placeholder="Verification key" aria-describedby="key-status" autocapitalize="characters" spellcheck="false">
+              <button class="btn btn-primary" type="submit" id="key-submit">Decrypt</button>
+            </div>
+            <p class="key-status" id="key-status" role="status" aria-live="polite">Awaiting key. Five attempts per session.</p>
+          </form>
+
+          <p class="locked-note">Keys are issued by the Office of the Supreme Hydro-Commander. Verification is rate-limited. No key leaves this device.</p>
+
+          <div class="vault" id="vault" hidden tabindex="-1" aria-labelledby="vault-title">
+            <div class="vault-head">
+              <span class="pill ok">Clearance granted</span>
+              <span class="pill accent" data-rank-code>Ω-I</span>
+            </div>
+            <p class="vault-rank">Evolution rank verified, cycle 218</p>
+            <h3 id="vault-title">Welcome, <span data-rank-name>Prime Volumetric Architect</span>.</h3>
+            <p data-rank-note>Your intake has been reconciled against forty-one sectors and the result was not close. Other cadets are measured against your returns.</p>
+
+            <ul class="privileges">
+              <li><span>Permanent Council recognition under your registry tag</span><em>Active</em></li>
+              <li><span>Priority allocation lane on all 4,812 grid nodes</span><em>Active</em></li>
+              <li><span>Server title: Hydration Elite Ω</span><em>Active</em></li>
+              <li><span>Access to the Executive Glug Channel</span><em>Active</em></li>
+              <li><span>Standing invitation to the Cycle 219 quorum briefing</span><em>Active</em></li>
+            </ul>
+
+            <button class="btn btn-ghost" type="button" id="lock-session" style="margin-top:22px">Lock session</button>
+
+            <p class="micro">No prize exists. There is no trophy, no crate and no allocation of any kind. You decrypted this terminal to glaze the command team, which is the entire reward. Drink yo fluids everyone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <p class="footer-masthead">Galactic Water Federation</p>
+    <div class="footer-grid">
+      <div>
+        <p>Chartered under the Concord of New Geneva. Sets the hydration standard for forty-one member sectors and keeps the audit record.</p>
+      </div>
+      <div>
+        <h2>Directorates</h2>
+        <ul class="footer-links">
+          <li><a href="about.html">Mandate and governance</a></li>
+          <li><a href="roster.html">High Council registry</a></li>
+          <li><a href="engage.html">Personnel applications</a></li>
+          <li><a href="engage.html#funding">Funding manifest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Registry</h2>
+        <ul class="footer-links">
+          <li>Orbital Ring 7, New Geneva</li>
+          <li><a href="terminal.html">Verification terminal</a></li>
+          <li>Registry hours: continuous</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Cycle 218 Galactic Water Federation</span>
+      <span>Fictional registry. No payments are processed.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/water.js?v=9" defer></script>
+<script src="js/terminal.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
