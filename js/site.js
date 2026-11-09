@@ -1,23 +1,27 @@
-/* Galactic Water Federation. Shared UI and registry submission. */
+/* GWF site behaviour. No framework, no trackers. */
 (function () {
   "use strict";
 
-  var cfg = window.GWF_CONFIG || {};
-  var TABLES = cfg.tables || { applications: "gwf_applications", endowments: "gwf_endowments" };
-  var $ = function (selector, root) { return (root || document).querySelector(selector); };
-  var $$ = function (selector, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
-  };
+  var config = window.GWF_CONFIG || {};
+  var table = config.table || "gwf_host_applications";
+  var formPanel = document.querySelector("[data-gwf-form='host']");
+  var form = formPanel ? formPanel.querySelector("form") : null;
+  var receipt = formPanel ? formPanel.querySelector("[data-receipt]") : null;
+  var submitButton = form ? form.querySelector("button[type='submit']") : null;
+  var inviteLinks = Array.prototype.slice.call(document.querySelectorAll("[data-discord-link]"));
+  var invite = inviteLinks.length ? inviteLinks[0].getAttribute("href") : "";
+  var inviteIsPlaceholder = !invite || /REPLACE-ME/i.test(invite);
+  var redirectTimer = null;
 
-  /* ---------- navigation ---------- */
-
-  var toggle = $(".nav-toggle");
-  var nav = $("#site-nav");
+  /* Navigation */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector("#site-nav");
 
   if (toggle && nav) {
     var setNav = function (open) {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      nav.dataset.open = open ? "true" : "false";
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      nav.setAttribute("data-open", open ? "true" : "false");
     };
 
     toggle.addEventListener("click", function () {
@@ -29,307 +33,270 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.dataset.open === "true") {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         setNav(false);
         toggle.focus();
       }
     });
+
+    document.addEventListener("click", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (nav.contains(event.target) || toggle.contains(event.target)) return;
+      setNav(false);
+    });
   }
 
-  /* ---------- registry helpers ---------- */
+  /* A visible message instead of a dead placeholder link. */
+  var toast = document.createElement("div");
+  toast.className = "site-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
 
-  var ready = function () {
-    return typeof cfg.supabaseUrl === "string" && cfg.supabaseUrl.trim() !== "" &&
-      typeof cfg.supabaseAnonKey === "string" && cfg.supabaseAnonKey.trim() !== "";
-  };
+  var toastTimer = null;
+  function say(message) {
+    toast.textContent = message;
+    toast.classList.add("is-open");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-open");
+    }, 6500);
+  }
 
-  var transmit = function (table, row) {
-    return fetch(String(cfg.supabaseUrl).replace(/\/+$/, "") + "/rest/v1/" + encodeURIComponent(table), {
+  inviteLinks.forEach(function (link) {
+    if (!inviteIsPlaceholder) return;
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      say("The Discord invite has not been set yet. Replace the placeholder link before launch.");
+    });
+  });
+
+  /* Host application */
+  if (!form || !receipt || !formPanel) return;
+
+  var errorBox = null;
+  var defaultButtonText = submitButton ? submitButton.textContent : "Send application";
+
+  function field(name) {
+    var element = form.elements[name];
+    return element ? String(element.value || "").trim() : "";
+  }
+
+  function configured() {
+    return Boolean(config.supabaseUrl && config.supabaseAnonKey);
+  }
+
+  function clean(value) {
+    return value.replace(/\s+/g, " ").trim();
+  }
+
+  function handle(value) {
+    var name = value.replace(/^@+/, "").replace(/\s+/g, "");
+    return name ? "@" + name : "";
+  }
+
+  function reference() {
+    var bytes = new Uint8Array(4);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (var i = 0; i < bytes.length; i += 1) {
+        bytes[i] = Math.floor(Math.random() * 256);
+      }
+    }
+    return "GWF-" + Array.prototype.map.call(bytes, function (byte) {
+      return byte.toString(16).padStart(2, "0");
+    }).join("").toUpperCase();
+  }
+
+  function stamp() {
+    try {
+      return new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date());
+    } catch (error) {
+      return new Date().toLocaleString();
+    }
+  }
+
+  function clearError() {
+    if (errorBox && errorBox.parentNode) errorBox.parentNode.removeChild(errorBox);
+    errorBox = null;
+  }
+
+  function showError(message) {
+    clearError();
+    errorBox = document.createElement("p");
+    errorBox.className = "form-alert";
+    errorBox.setAttribute("role", "alert");
+    errorBox.textContent = message;
+    formPanel.appendChild(errorBox);
+  }
+
+  function setBusy(busy) {
+    if (!submitButton) return;
+    submitButton.disabled = busy;
+    submitButton.textContent = busy ? "Sending..." : defaultButtonText;
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+  }
+
+  function transmit(row) {
+    var base = String(config.supabaseUrl).replace(/\/+$/, "");
+    var url = base + "/rest/v1/" + encodeURIComponent(table);
+    return fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: cfg.supabaseAnonKey,
-        Authorization: "Bearer " + cfg.supabaseAnonKey,
-        Prefer: "return=minimal"
+        "apikey": config.supabaseAnonKey,
+        "Authorization": "Bearer " + config.supabaseAnonKey,
+        "Prefer": "return=minimal"
       },
       body: JSON.stringify(row)
     }).then(function (response) {
       if (response.ok) return;
       return response.text().then(function (text) {
-        throw new Error(text.slice(0, 200) || "The registry replied with status " + response.status + ".");
+        throw new Error(text || "The form could not be sent.");
       });
     });
-  };
+  }
 
-  var reference = function (kind) {
-    var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    var bytes = new Uint8Array(6);
-    var out = "";
-    var i;
+  function addRow(list, label, value) {
+    var row = document.createElement("div");
+    row.className = "receipt-row";
+    var dt = document.createElement("dt");
+    dt.textContent = label;
+    var dd = document.createElement("dd");
+    dd.textContent = value;
+    row.appendChild(dt);
+    row.appendChild(dd);
+    list.appendChild(row);
+  }
 
-    if (window.crypto && window.crypto.getRandomValues) {
-      window.crypto.getRandomValues(bytes);
-    } else {
-      for (i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
-    }
-    for (i = 0; i < bytes.length; i += 1) out += alphabet[bytes[i] % alphabet.length];
-    return "GWF-" + kind + "-" + out;
-  };
+  function renderReceipt(data) {
+    clearTimeout(redirectTimer);
+    clearError();
+    receipt.innerHTML = "";
 
-  var stamp = function () {
-    var d = new Date();
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) +
-      " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " UTC";
-  };
+    var head = document.createElement("div");
+    head.className = "receipt-head";
+    var kicker = document.createElement("p");
+    kicker.className = "receipt-kicker";
+    kicker.textContent = data.demo ? "Preview record" : "Transmitted";
+    var status = document.createElement("span");
+    status.className = "pill " + (data.demo ? "accent" : "ok");
+    status.textContent = data.demo ? "Not sent" : "Stored";
+    head.appendChild(kicker);
+    head.appendChild(status);
 
-  var normalizeTag = function (value) {
-    var handle = String(value || "").trim().replace(/^@+/, "");
-    return handle ? "@" + handle : "";
-  };
+    var title = document.createElement("h3");
+    title.textContent = "Application received";
 
-  var element = function (tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined && text !== null) node.textContent = text;
-    return node;
-  };
+    var ref = document.createElement("p");
+    ref.className = "receipt-ref";
+    ref.textContent = data.reference;
 
-  var renderReceipt = function (host, options) {
-    host.textContent = "";
-
-    var head = element("div", "receipt-head");
-    head.appendChild(element("p", "receipt-kicker", options.title));
-    head.appendChild(element("span", "pill " + (options.demo ? "" : "ok"), options.status));
-    host.appendChild(head);
-
-    host.appendChild(element("p", "receipt-ref", options.ref));
-
-    var rows = element("dl", "receipt-rows");
-    options.rows.forEach(function (pair) {
-      var row = element("div", "receipt-row");
-      row.appendChild(element("dt", null, pair[0]));
-      row.appendChild(element("dd", null, pair[1]));
-      rows.appendChild(row);
-    });
-    host.appendChild(rows);
-
-    if (options.note) host.appendChild(element("p", "hint", options.note));
-
-    var actions = element("div", "receipt-actions");
-    var again = element("button", "btn btn-ghost", "Submit another");
-    again.type = "button";
-    again.addEventListener("click", options.onReset);
-    actions.appendChild(again);
-    host.appendChild(actions);
-
-    host.hidden = false;
-  };
-
-  var showError = function (form, message) {
-    var alert = form.querySelector(".form-alert");
-    if (!alert) {
-      alert = element("p", "form-alert");
-      alert.setAttribute("role", "alert");
-      form.appendChild(alert);
-    }
-    alert.textContent = message;
-  };
-
-  /* ---------- forms ---------- */
-
-  $$("[data-gwf-form]").forEach(function (panel) {
-    var kind = panel.getAttribute("data-gwf-form");
-    var form = panel.querySelector("form");
-    var receipt = panel.querySelector("[data-receipt]");
-    if (!form || !receipt) return;
-
-    var submit = form.querySelector('button[type="submit"]');
-    var submitMarkup = submit ? submit.innerHTML : "";
-
-    var tierButtons = $$(".tier[data-amount]", form);
-    var customField = $("[data-custom-field]", form);
-    var customInput = $("[data-custom-input]", form);
-    var amountInput = $("[data-amount-input]", form);
-    var tierInput = $("[data-tier-input]", form);
-    var amountDisplay = $("[data-amount-display]");
-    var tierDisplay = $("[data-tier-display]");
-    var instrument = $("[data-instrument]", form);
-    var instrumentDisplay = $("[data-instrument-display]");
-    var selected = 500;
-
-    var money = function (value) {
-      return Number(value).toLocaleString("en-US");
-    };
-
-    var setTier = function (button, focus) {
-      if (!button) return;
-
-      tierButtons.forEach(function (other) {
-        other.setAttribute("aria-pressed", other === button ? "true" : "false");
-      });
-
-      var value = button.getAttribute("data-amount");
-      var tierName = button.getAttribute("data-tier");
-
-      if (tierInput) tierInput.value = tierName;
-      if (tierDisplay) tierDisplay.textContent = tierName;
-
-      if (value === "custom") {
-        selected = null;
-        if (customField) customField.hidden = false;
-        if (amountInput) amountInput.value = "";
-        if (customInput) {
-          customInput.required = true;
-          if (focus) customInput.focus();
-        }
-        if (amountDisplay) amountDisplay.textContent = customInput && customInput.value ? money(customInput.value) : "0";
-      } else {
-        selected = Number(value);
-        if (customField) customField.hidden = true;
-        if (customInput) {
-          customInput.required = false;
-          customInput.value = "";
-          customInput.setCustomValidity("");
-        }
-        if (amountInput) amountInput.value = String(selected);
-        if (amountDisplay) amountDisplay.textContent = money(selected);
-      }
-    };
-
-    tierButtons.forEach(function (button) {
-      button.addEventListener("click", function () { setTier(button, false); });
+    var rows = document.createElement("dl");
+    rows.className = "receipt-rows";
+    data.rows.forEach(function (pair) {
+      addRow(rows, pair[0], pair[1] || "Not given");
     });
 
-    if (customInput) {
-      customInput.addEventListener("input", function () {
-        customInput.setCustomValidity("");
-        if (amountDisplay) amountDisplay.textContent = customInput.value ? money(customInput.value) : "0";
-      });
+    var note = document.createElement("p");
+    note.className = "hint";
+    note.textContent = data.note;
+
+    var actions = document.createElement("div");
+    actions.className = "receipt-actions";
+
+    if (invite && !inviteIsPlaceholder) {
+      var discord = document.createElement("a");
+      discord.className = "btn btn-primary";
+      discord.href = invite;
+      discord.textContent = "Continue to Discord";
+      actions.appendChild(discord);
     }
 
-    if (instrument && instrumentDisplay) {
-      instrument.addEventListener("change", function () {
-        instrumentDisplay.textContent = instrument.value;
-      });
-    }
+    var reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "btn btn-ghost";
+    reset.textContent = "Send another application";
+    reset.addEventListener("click", function () {
+      clearTimeout(redirectTimer);
+      form.hidden = false;
+      receipt.hidden = true;
+      receipt.innerHTML = "";
+      form.reset();
+      clearError();
+      form.querySelector("input, select, textarea").focus();
+    });
+    actions.appendChild(reset);
 
-    if (tierButtons.length) {
-      var preset = tierButtons.filter(function (button) {
-        return button.getAttribute("aria-pressed") === "true";
-      })[0];
-      setTier(preset || tierButtons[0], false);
-    }
+    receipt.appendChild(head);
+    receipt.appendChild(title);
+    receipt.appendChild(ref);
+    receipt.appendChild(rows);
+    receipt.appendChild(note);
+    receipt.appendChild(actions);
+    form.hidden = true;
+    receipt.hidden = false;
+    receipt.focus();
 
-    var setBusy = function (busy) {
-      if (!submit) return;
-      submit.disabled = busy;
-      submit.innerHTML = busy ? "Transmitting…" : submitMarkup;
+    if (data.redirect && invite) {
+      redirectTimer = setTimeout(function () {
+        window.location.href = invite;
+      }, 4200);
+    }
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearError();
+
+    if (!form.reportValidity()) return;
+
+    var row = {
+      full_name: clean(field("full_name")),
+      preferred_name: clean(field("preferred_name")) || null,
+      email: field("email"),
+      discord_handle: handle(field("discord_handle")),
+      consented_at: new Date().toISOString()
     };
 
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
+    if (!row.full_name || !row.email || !row.discord_handle) {
+      showError("Fill in your name, email, and Discord username.");
+      return;
+    }
 
-      var stale = form.querySelector(".form-alert");
-      if (stale) stale.remove();
+    var honeypot = form.elements.gwf_hp;
+    if (honeypot && String(honeypot.value || "").trim()) return;
 
-      if (!form.reportValidity()) return;
+    var demo = !configured();
+    setBusy(true);
 
-      var data = new FormData(form);
-      var value = function (name) {
-        return String(data.get(name) || "").trim();
-      };
+    var task = demo ? Promise.resolve() : transmit(row);
 
-      var amount = null;
-
-      if (kind === "endowment") {
-        amount = selected === null ? Number(value("custom_amount")) : selected;
-        if (!isFinite(amount) || amount < 100) {
-          if (customInput) {
-            customInput.setCustomValidity("Enter an endowment of at least 100 credits.");
-            customInput.reportValidity();
-          }
-          return;
-        }
-        if (customInput) customInput.setCustomValidity("");
-        if (amountInput) amountInput.value = String(amount);
-      }
-
-      var row = kind === "application" ? {
-        full_name: value("full_name"),
-        sector: value("sector"),
-        discord_handle: normalizeTag(value("discord_handle")),
-        intake_volume: Number(value("intake_volume")),
-        tier: value("tier")
-      } : {
-        amount: amount,
-        tier: value("endowment_tier"),
-        donor_name: value("donor_name"),
-        billing_email: value("billing_email"),
-        billing_sector: value("billing_sector"),
-        instrument: value("instrument")
-      };
-
-      var table = kind === "application" ? TABLES.applications : TABLES.endowments;
-      var demo = !ready();
-      var honeypot = form.querySelector('[name="gwf_hp"]');
-
-      setBusy(true);
-
-      var task = (demo || (honeypot && honeypot.value.trim() !== ""))
-        ? Promise.resolve()
-        : transmit(table, row);
-
-      task.then(function () {
-        var rows = kind === "application" ? [
-          ["Applicant", value("full_name")],
-          ["Sector", value("sector")],
-          ["Registry tag", normalizeTag(value("discord_handle"))],
-          ["Declared intake", Number(value("intake_volume")).toFixed(1) + " L / cycle"],
-          ["Tier", value("tier")],
+    task.then(function () {
+      renderReceipt({
+        demo: demo,
+        reference: reference(),
+        rows: [
+          ["Name", row.full_name],
+          ["Preferred name", row.preferred_name],
+          ["Email", row.email],
+          ["Discord", row.discord_handle],
           ["Received", stamp()]
-        ] : [
-          ["Endowment", money(amount) + " CR"],
-          ["Manifest", value("endowment_tier")],
-          ["Allocation", "General Fluid Reserve"],
-          ["Instrument", value("instrument")],
-          ["Billing sector", value("billing_sector")],
-          ["Received", stamp()]
-        ];
-
-        renderReceipt(receipt, {
-          title: kind === "application" ? "Application registered" : "Endowment registered",
-          status: demo ? "Preview record" : "Transmitted",
-          demo: demo,
-          ref: reference(kind === "application" ? "APP" : "FND"),
-          rows: rows,
-          note: demo
-            ? "Preview mode. This record was not transmitted. Add your Supabase project URL and anon key to js/config.js to go live."
-            : (kind === "application"
-              ? "Logged to the GWF registry. The Directorate of Personnel reviews within six cycles."
-              : "Recorded against the General Fluid Reserve. No live currency was processed."),
-          onReset: function () {
-            receipt.hidden = true;
-            form.hidden = false;
-            form.reset();
-            if (kind === "endowment") {
-              var first = tierButtons[0];
-              if (first) setTier(first, false);
-              if (instrument && instrumentDisplay) instrumentDisplay.textContent = instrument.value;
-            }
-            var focusable = form.querySelector("input:not([type=hidden]), select");
-            if (focusable) focusable.focus();
-          }
-        });
-
-        form.hidden = true;
-        receipt.focus();
-        form.reset();
-      }).catch(function (error) {
-        showError(form, "Registry submission failed: " + error.message);
-      }).then(function () {
-        setBusy(false);
+        ],
+        note: demo
+          ? "Preview mode: this application was not sent. Add the Supabase URL and anon key in js/config.js to store real applications."
+          : "An organizer will read this. If it is a fit, they will contact you on Discord or by email.",
+        redirect: !demo && !inviteIsPlaceholder
       });
+      form.reset();
+      setBusy(false);
+    }).catch(function () {
+      showError("The application could not be sent. Try again, or ask an organizer in the Discord.");
+      setBusy(false);
     });
   });
 })();

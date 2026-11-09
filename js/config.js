@@ -1,21 +1,15 @@
-/* Galactic Water Federation. Runtime configuration.
-   Edit this file, not the HTML.
+/* GWF site config.
+   Leave these blank until the Supabase project is ready. The host form then
+   runs in preview mode: it shows a receipt but does not send or store data.
 
-   1. supabaseUrl: Project Settings -> API -> Project URL
-      (https://<project-ref>.supabase.co, no trailing slash).
+   When you have the project:
+   1. Put the project URL in supabaseUrl (https://xxxx.supabase.co).
+   2. Put the public anon key in supabaseAnonKey.
+   3. Run supabase/schema.sql in the Supabase SQL editor.
+   4. Never put the service_role key in this file. */
 
-   2. supabaseAnonKey: Project Settings -> API -> anon / public key.
-      This key is designed to be public. It is only safe because both
-      tables have Row Level Security enabled with insert-only policies.
-      NEVER put a service_role key in this file or anywhere in the browser.
-
-   Leave both blank to run the forms in preview mode: submissions still
-   produce a receipt, but nothing is transmitted. */
 window.GWF_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: "",
-  tables: {
-    applications: "gwf_applications",
-    endowments: "gwf_endowments"
-  }
+  table: "gwf_host_applications"
 };
