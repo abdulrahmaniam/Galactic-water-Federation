@@ -9,7 +9,7 @@
    4. Never put the service_role key in this file. */
 
 window.GWF_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://wsrdbrmjyqsruydnllrx.supabase.co/",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzcmRicm1qeXFzcnV5ZG5sbHJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzY3ODYsImV4cCI6MjEwOTgxMjc4Nn0.eYrRmbwjfKB-Lv2JCjJoaVavbAhFqvTzKL-Jk2EfJjA",
   table: "gwf_host_applications"
 };

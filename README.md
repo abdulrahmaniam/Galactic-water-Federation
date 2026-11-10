@@ -27,7 +27,7 @@ The host form works in preview mode until Supabase is connected. It shows a rece
 ## Before launch
 
 1. Replace every `https://discord.gg/REPLACE-ME` with the real invite. There is one on every page.
-2. Replace `gwf.example` in `sitemap.xml` and `robots.txt` with the real domain.
+2. Replace `gwf-official.vercel.app` in `sitemap.xml` and `robots.txt` with the real domain.
 3. Put the Supabase project URL and anon key in `js/config.js`, then run `supabase/schema.sql`.
 4. Add the real Cycle 1 standings to `results.html` when they are available. Do not invent names, scores, or dates.
 5. Make the Open Graph and canonical URLs absolute if the host or social scraper needs it. See `CONTENT-GUIDE.md`.

@@ -28,7 +28,7 @@ The host form redirects to the first `data-discord-link` link on the page after 
 
 ### Domain
 
-These files use `gwf.example`:
+These files use `gwf-official.vercel.app`:
 
 - `robots.txt`
 - `sitemap.xml`
@@ -133,7 +133,7 @@ Every page already has:
 
 Before launch:
 
-1. Replace `gwf.example` in `robots.txt` and `sitemap.xml`.
+1. Replace `gwf-official.vercel.app` in `robots.txt` and `sitemap.xml`.
 2. Make the canonical, `og:url`, `og:image`, and `twitter:image` values absolute, for example `https://your-domain/assets/og-image.png`. Relative canonicals are accepted by Google, but some social scrapers will not resolve a relative share image.
 3. Test the share card with the Facebook Sharing Debugger, LinkedIn Post Inspector, and the X card validator.
 4. Validate the JSON-LD with Google's Rich Results Test.
