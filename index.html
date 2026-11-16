@@ -1,21 +1,37 @@
 <!DOCTYPE html>
-<html lang="en" data-type="service">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galactic Water Federation | Interstellar hydration authority</title>
-<meta name="description" content="The Galactic Water Federation audits and certifies the water networks used by forty-one member sectors. Every litre is measured, reconciled and reported.">
+<title>Galactic Water Federation | A community that reminds you to drink water</title>
+<meta name="description" content="GWF is a Discord community with one job: reminding you to drink water. Join the Drink Your Fluids community, apply to the team, and read the First Cycle results.">
 <meta name="theme-color" content="#030b12">
-<meta name="page-type" content="service">
-<meta name="site-kind" content="other">
-<meta property="og:title" content="Galactic Water Federation">
-<meta property="og:description" content="Interstellar hydration standards for forty-one member sectors.">
+<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
+<meta property="og:title" content="Galactic Water Federation (GWF)">
+<meta property="og:description" content="A Discord community that reminds you to drink water. Free, small and honest. Drink yo fluids everyone.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23030b12'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%2379dbe6' stroke-width='1.3'/%3E%3Cpath d='M16 10.5c2.6 3.3 4.2 5.4 4.2 7.3a4.2 4.2 0 1 1-8.4 0c0-1.9 1.6-4 4.2-7.3Z' fill='%2379dbe6' fill-opacity='.3' stroke='%2379dbe6' stroke-width='1'/%3E%3C/svg%3E">
+<meta property="og:site_name" content="Galactic Water Federation">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Galactic Water Federation logo: a water droplet with an orbit ring, and the words Drink yo fluids everyone.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Galactic Water Federation",
+  "alternateName": ["GWF", "Drink Your Fluids"],
+  "description": "A Discord community that reminds people to drink water. It runs in cycles, and results are published after every cycle.",
+  "slogan": "Drink yo fluids everyone."
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,18 +41,19 @@
   <div class="header-inner">
     <a class="brand" href="index.html" aria-label="Galactic Water Federation, home">
       <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
-        <path d="M20 3 34.5 11.4v17.2L20 37 5.5 28.6V11.4z" stroke="currentColor" stroke-width="1.3"/>
-        <path d="M20 10.8c3.6 4.5 6 7.4 6 10.2a6 6 0 1 1-12 0c0-2.8 2.4-5.7 6-10.2Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M20 11.5c3.2 4 5.2 6.4 5.2 8.9a5.2 5.2 0 1 1-10.4 0c0-2.5 2-4.9 5.2-8.9Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.1"/>
+        <ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-16 20 20)" stroke="currentColor" stroke-width="1" opacity=".7"/>
+        <circle cx="35.8" cy="14.4" r="1.4" fill="currentColor"/>
       </svg>
       <span class="brand-name">Galactic Water Federation</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"></button>
     <nav class="nav" id="site-nav" aria-label="Primary">
       <a href="index.html" aria-current="page">Overview</a>
-      <a href="about.html">Mandate</a>
-      <a href="roster.html">Council</a>
-      <a href="engage.html">Engage</a>
-      <a href="terminal.html">Terminal</a>
+      <a href="about.html">About</a>
+      <a href="join.html">Join</a>
+      <a href="results.html">Results</a>
     </nav>
   </div>
 </header>
@@ -46,111 +63,106 @@
   <section class="hero">
     <div class="hero-grid shell">
       <div class="hero-copy">
-        <h1>Hydration standards for the chartered sectors.</h1>
-        <p class="hero-lead">The Galactic Water Federation audits and certifies the water networks used by forty-one member sectors. Every litre is measured at intake, reconciled in storage and reported at dispensation.</p>
+        <h1>Creating an enormous effect on humanity by reminding you to drink water.</h1>
+        <p class="hero-lead">GWF is a community with one job: making sure you drink enough water. We do it from a Discord server, we do it for free, and when a cycle ends we publish the results exactly as they finished. That's the whole pitch.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="about.html">Read the mandate</a>
-          <a class="text-link" href="terminal.html">Verify a winner</a>
+          <a class="btn btn-primary" data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Join the community</a>
+          <a class="text-link" href="results.html">First Cycle results</a>
         </div>
       </div>
 
-      <aside class="ledger" aria-label="Certified sector extract, cycle 218">
-        <div class="ledger-head"><span>Certified sector extract</span><span>Cycle 218.04</span></div>
+      <aside class="ledger" aria-label="Where GWF stands right now">
+        <div class="ledger-head"><span>Where things stand</span><span>Live</span></div>
         <table>
-          <caption class="visually-hidden">Compliance by member sector for cycle 218</caption>
+          <caption class="visually-hidden">Current status of the Galactic Water Federation</caption>
           <thead>
-            <tr><th scope="col">Member sector</th><th scope="col">Status</th><th scope="col">Compliance</th></tr>
+            <tr><th scope="col">What</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
-            <tr><td class="sector-name">Sector 0, New Geneva</td><td class="status">Certified</td><td class="fig">99.99%</td></tr>
-            <tr><td class="sector-name">Sector 4, Kepler Reach</td><td class="status">Certified</td><td class="fig">99.94%</td></tr>
-            <tr><td class="sector-name">Sector 9, Outer Drift</td><td class="status review">Review</td><td class="fig">97.10%</td></tr>
-            <tr><td class="sector-name">Sector 12, Cerulean</td><td class="status">Certified</td><td class="fig">99.97%</td></tr>
+            <tr><td class="ledger-key">Current cycle</td><td class="status">Second Cycle — running</td></tr>
+            <tr><td class="ledger-key">First Cycle</td><td class="status">Closed — results published</td></tr>
+            <tr><td class="ledger-key">Membership</td><td class="status">Free, on Discord</td></tr>
           </tbody>
         </table>
-        <p class="ledger-foot"><span>4,812 nodes monitored</span><span>Sealed by @slkdfj</span></p>
+        <p class="ledger-foot"><span>One rule</span><span>Drink yo fluids everyone.</span></p>
       </aside>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="instruments-title">
+  <section class="section" aria-labelledby="rule-title">
     <div class="shell">
-      <div class="section-head">
-        <h2 id="instruments-title">What the Federation measures</h2>
-        <p>Three instruments carry the regulatory work. Each is audited separately, sealed on completion and published without revision.</p>
-      </div>
-
       <figure class="directive">
         <blockquote>Drink yo fluids everyone.</blockquote>
-        <figcaption>Standing directive 001. Ratified by the High Council and binding on all carbon-based personnel, contractors and visiting entities in chartered space.</figcaption>
+        <figcaption>The one rule of GWF. It has not changed since the First Cycle opened, it is not written in legal language, and no committee guards it. Drink your fluids. That's it.</figcaption>
       </figure>
+
+      <div class="section-head">
+        <h2 id="rule-title">What actually happens here</h2>
+        <p>No apps, no dashboards, no jargon. Three things happen in this community, and you can check every one of them yourself.</p>
+      </div>
 
       <ol class="instruments">
         <li class="instrument">
           <span class="instrument-num">01</span>
           <div>
-            <h3>Global volumetric audits</h3>
-            <p>Declared intake is reconciled against storage draw and dispensation. A gap above 0.4 per cent opens a sector review.</p>
+            <h3>Reminders</h3>
+            <p>We remind you to drink water. Posts, pings and general noise in the Discord, repeated often enough that drinking water becomes the part of your day you don't have to think about.</p>
           </div>
-          <div class="instrument-fig"><b>4.81B</b><span>litres audited per cycle</span></div>
-          <span class="instrument-trend">+6.4%</span>
         </li>
         <li class="instrument">
           <span class="instrument-num">02</span>
           <div>
-            <h3>Quadrant saturation index</h3>
-            <p>A composite of twelve hydration indicators. Below 65.0 the General Fluid Reserve releases an emergency allocation.</p>
+            <h3>Cycles</h3>
+            <p>The community runs in cycles: set stretches of time with a clear start and a clear end, so progress is real and results can be checked. The First Cycle is closed. The Second Cycle is running now.</p>
           </div>
-          <div class="instrument-fig"><b>78.4</b><span>index, floor 65.0</span></div>
-          <span class="instrument-trend">+2.1</span>
         </li>
         <li class="instrument">
           <span class="instrument-num">03</span>
           <div>
-            <h3>Planetary resource grants</h3>
-            <p>Reserve funding for member worlds without enough native water. Grants are calculated by formula and paid in the same cycle.</p>
+            <h3>Results</h3>
+            <p>When a cycle ends, the outcome is published here and in the Discord. No rounded-up numbers and no invented figures. If a number is on this site, somebody actually finished it.</p>
           </div>
-          <div class="instrument-fig"><b>1,284</b><span>active grants</span></div>
-          <span class="instrument-trend">39 sectors</span>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="process-title">
+  <section class="section alt" aria-labelledby="paths-title">
     <div class="shell">
       <div class="section-head">
-        <h2 id="process-title">Certification in three steps</h2>
+        <h2 id="paths-title">Two ways to join</h2>
+        <p>Most people take the first one. Both are free.</p>
       </div>
-      <ol class="process">
-        <li>
-          <span class="process-num">01</span>
-          <h3>Measure</h3>
-          <p>Sector intakes report every four hours to the Directorate of Volumetric Analysis. A missed return is flagged inside one cycle.</p>
-        </li>
-        <li>
-          <span class="process-num">02</span>
-          <h3>Certify</h3>
-          <p>Returns are checked against the sector baseline and sealed with a serialised audit mark. Only sealed returns enter the register.</p>
-        </li>
-        <li>
-          <span class="process-num">03</span>
-          <h3>Distribute</h3>
-          <p>Allocations go out by formula. Shortfalls are met from the General Fluid Reserve within seventy-two hours.</p>
-        </li>
-      </ol>
+      <div class="paths">
+        <div class="path">
+          <span class="path-num">01</span>
+          <h3>The Drink Your Fluids community</h3>
+          <p>Open the invite, say hello, and drink your fluids with us. Membership is free and it will stay free.</p>
+          <div class="path-actions">
+            <a class="btn btn-primary" data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Open the Discord</a>
+          </div>
+        </div>
+        <div class="path">
+          <span class="path-num">02</span>
+          <h3>The team</h3>
+          <p>Hosts and organizers run the cycles, the reminders and the results. If you want to help run GWF instead of just being in it, fill in the short form on the Join page.</p>
+          <div class="path-actions">
+            <a class="btn btn-ghost" href="join.html#team">Apply to the team</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="close" aria-labelledby="close-title">
     <div class="shell close-grid">
       <div>
-        <h2 id="close-title">Register your intake</h2>
-        <p>Personnel applications are reviewed continuously. Endowments are pooled into the General Fluid Reserve and allocated when the cycle closes.</p>
+        <h2 id="close-title">Second Cycle is live.</h2>
+        <p>The next set of results is being earned right now. Join the community, drink your fluids, and check back when the cycle closes.</p>
       </div>
       <div class="close-actions">
-        <a class="btn btn-primary" href="engage.html">Apply to the roster</a>
-        <a class="btn btn-ghost" href="engage.html#funding">Read the funding manifest</a>
+        <a class="btn btn-primary" data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Join the community</a>
+        <a class="btn btn-ghost" href="about.html">See how GWF works</a>
       </div>
     </div>
   </section>
@@ -162,29 +174,29 @@
     <p class="footer-masthead">Galactic Water Federation</p>
     <div class="footer-grid">
       <div>
-        <p>Chartered under the Concord of New Geneva. Sets the hydration standard for forty-one member sectors and keeps the audit record.</p>
+        <p>GWF is a community that reminds you to drink water. Free, small and honest. No ads, no products, no made-up numbers.</p>
       </div>
       <div>
-        <h2>Directorates</h2>
+        <h2>Site</h2>
         <ul class="footer-links">
-          <li><a href="about.html">Mandate and governance</a></li>
-          <li><a href="roster.html">High Council registry</a></li>
-          <li><a href="engage.html">Personnel applications</a></li>
-          <li><a href="engage.html#funding">Funding manifest</a></li>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="results.html">First Cycle results</a></li>
         </ul>
       </div>
       <div>
-        <h2>Registry</h2>
+        <h2>Community</h2>
         <ul class="footer-links">
-          <li>Orbital Ring 7, New Geneva</li>
-          <li><a href="terminal.html">Verification terminal</a></li>
-          <li>Registry hours: continuous</li>
+          <li><a data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Discord server</a></li>
+          <li><a href="results.html">Winner keys</a></li>
+          <li>Drink yo fluids everyone.</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>Cycle 218 Galactic Water Federation</span>
-      <span>Fictional registry. No payments are processed.</span>
+      <span>Second Cycle · Galactic Water Federation (GWF)</span>
+      <span>No ads. No payments. Nothing made up.</span>
     </div>
   </div>
 </footer>

@@ -1,0 +1,7 @@
+# Galactic Water Federation (GWF)
+# Replace YOUR-DOMAIN-HERE with your final domain, then re-upload.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-DOMAIN-HERE/sitemap.xml

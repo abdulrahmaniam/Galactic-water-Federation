@@ -1,24 +1,24 @@
-/* Galactic Water Federation. Winner matrix terminal.
+/* Galactic Water Federation. Winner key check.
    Keys are stored as SHA-256 digests so the plaintext never appears in the
-   source. Rotate a key by replacing its digest below (see README). */
+   source. Rotate a key by replacing its digest below (see SETUP-GUIDE.md). */
 (function () {
   "use strict";
 
-  var RANKS = {
+  var PLACES = {
     "e6c3da5b206634d7f3f3586d747ffdb36b5c675757b380c6a5fe5c570c714349": {
-      code: "Ω-I",
-      rank: "Prime Volumetric Architect",
-      note: "Your intake has been reconciled against forty-one sectors and the result was not close. Other cadets are measured against your returns."
+      code: "1st",
+      place: "first",
+      note: "Verified against the First Cycle record. Keep this screen open (or screenshot it) and show it to a host in the Discord to claim your reward."
     },
     "1ba3d16e9881959f8c9a9762854f72c6e6321cdd44358a10a4e939033117eab9": {
-      code: "Ω-II",
-      rank: "Quadrant Hydration Sovereign",
-      note: "Twelve sub-indices, one conclusion. Your saturation profile is certified superior in every monitored quadrant."
+      code: "2nd",
+      place: "second",
+      note: "Verified against the First Cycle record. Keep this screen open (or screenshot it) and show it to a host in the Discord to claim your reward."
     },
     "3acb59306ef6e660cf832d1d34c4fba3d88d616f0bb5c2a9e0f82d18ef6fc167": {
-      code: "Ω-III",
-      rank: "Orbital Glug Adjudicator",
-      note: "You exceeded the hydration ceiling for three consecutive cycles. The Council has stopped calling it an anomaly."
+      code: "3rd",
+      place: "third",
+      note: "Verified against the First Cycle record. Keep this screen open (or screenshot it) and show it to a host in the Discord to claim your reward."
     }
   };
 
@@ -64,7 +64,7 @@
     var tick = function () {
       var remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
       if (remaining > 0) {
-        setStatus("Session locked. Retry in " + remaining + "s.", "error");
+        setStatus("Locked. Retry in " + remaining + "s.", "error");
         return;
       }
       clearInterval(lockTimer);
@@ -87,14 +87,14 @@
     var note = vault.querySelector("[data-rank-note]");
 
     if (code) code.textContent = profile.code;
-    if (name) name.textContent = profile.rank;
+    if (name) name.textContent = profile.place;
     if (note) note.textContent = profile.note;
 
     vault.hidden = false;
     input.value = "";
     input.disabled = true;
     if (keySubmit) keySubmit.disabled = true;
-    setStatus("Key accepted. Clearance granted.", "ok");
+    setStatus("Key accepted. Winner verified.", "ok");
     vault.focus();
     vault.scrollIntoView({ block: "center", behavior: "smooth" });
   };
@@ -105,21 +105,21 @@
 
     var value = input.value.trim().toLowerCase();
     if (!value) {
-      setStatus("Enter a verification key.", "error");
+      setStatus("Enter your winner key.", "error");
       input.focus();
       return;
     }
 
     if (!window.crypto || !window.crypto.subtle) {
-      setStatus("Verification requires a secure context. Open over https or http://localhost.", "error");
+      setStatus("Verification needs a secure context. Open the page over https or http://localhost.", "error");
       return;
     }
 
-    setStatus("Decrypting key against sealed matrix…");
+    setStatus("Checking key…");
     input.disabled = true;
 
     digest(value).then(function (hash) {
-      var profile = RANKS[hash];
+      var profile = PLACES[hash];
 
       if (profile) {
         reveal(profile);
@@ -132,16 +132,16 @@
       input.focus();
 
       if (left <= 0) {
-        setStatus("Verification failed. All five attempts exhausted.", "error");
+        setStatus("Not a winner key. All five attempts used.", "error");
         lockout();
         return;
       }
 
       input.disabled = false;
-      setStatus("Key rejected. " + left + " attempt" + (left === 1 ? "" : "s") + " remaining.", "error");
+      setStatus("Key not recognised. " + left + " attempt" + (left === 1 ? "" : "s") + " remaining.", "error");
     }).catch(function () {
       input.disabled = false;
-      setStatus("Decryption fault. Try again.", "error");
+      setStatus("Something went wrong. Try again.", "error");
     });
   });
 

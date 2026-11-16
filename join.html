@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join | Galactic Water Federation (GWF)</title>
+<meta name="description" content="Two ways to join GWF: enter the Drink Your Fluids Discord community, or apply to join the team as a host or organizer. Free, small and honest.">
+<meta name="theme-color" content="#030b12">
+<link rel="canonical" href="https://YOUR-DOMAIN-HERE/join">
+<meta property="og:title" content="Join the Galactic Water Federation">
+<meta property="og:description" content="Join the Drink Your Fluids community on Discord, or apply to join the team. Both are free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galactic Water Federation">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Galactic Water Federation logo: a water droplet with an orbit ring, and the words Drink yo fluids everyone.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="water-field" id="water-field" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Galactic Water Federation, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
+        <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M20 11.5c3.2 4 5.2 6.4 5.2 8.9a5.2 5.2 0 1 1-10.4 0c0-2.5 2-4.9 5.2-8.9Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.1"/>
+        <ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-16 20 20)" stroke="currentColor" stroke-width="1" opacity=".7"/>
+        <circle cx="35.8" cy="14.4" r="1.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Galactic Water Federation</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"></button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="about.html">About</a>
+      <a href="join.html" aria-current="page">Join</a>
+      <a href="results.html">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="shell page-head-grid">
+      <div>
+        <h1>Join GWF</h1>
+        <p class="lead">There are two ways in. Most people want the first one.</p>
+      </div>
+      <dl class="doc-meta">
+        <div><dt>Cost</dt><dd>Free</dd></div>
+        <div><dt>Community</dt><dd>Open to everyone</dd></div>
+        <div><dt>Team roles</dt><dd>Reviewed by hosts</dd></div>
+        <div><dt>The rule</dt><dd>Drink yo fluids</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section class="section" id="community" aria-labelledby="community-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="community-title">Join the Drink Your Fluids community</h2>
+        <p>The community is GWF. There is no application for it and nothing to pay: the door is open.</p>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <p>The Drink Your Fluids community is a normal Discord server: introductions, daily reminders, and everyone running the same cycles together. If you want in, use the invite and show up thirsty.</p>
+          <div class="path-actions">
+            <a class="btn btn-primary" data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Open the Discord</a>
+          </div>
+        </div>
+        <div class="prose">
+          <h3>What to expect</h3>
+          <ul>
+            <li>You need a Discord account. That's it.</li>
+            <li>When you land in, introduce yourself. Nobody bites.</li>
+            <li>Reminders and cycle news get posted in the channels.</li>
+            <li>Discord's terms apply, which means 13 and over.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="team" aria-labelledby="team-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="team-title">Join as a team member</h2>
+        <p>Hosts and organizers keep GWF running: they run the cycles, post the reminders and check the results. If you want to help run the place, fill in this form. Four fields, about a minute.</p>
+      </div>
+
+      <div class="form-layout">
+        <div class="form-panel" data-gwf-form="application">
+          <p class="hint">Team application</p>
+          <form style="margin-top:18px">
+            <div class="form-grid">
+              <div class="field">
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your actual name">
+              </div>
+              <div class="field">
+                <label for="preferred-name">Preferred name</label>
+                <input id="preferred-name" name="preferred_name" type="text" autocomplete="nickname" required minlength="1" maxlength="80" placeholder="What we should call you">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
+                <p class="hint">Used once, to reach you about your application.</p>
+              </div>
+              <div class="field">
+                <label for="discord">Discord username</label>
+                <input id="discord" name="discord_handle" type="text" autocomplete="off" required maxlength="64" placeholder="@your.handle">
+                <p class="hint">So the team can find you in the server.</p>
+              </div>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" required>
+              <span>We'll use these details only to review your application and to reach you. Nothing else, and we don't share them with anyone.</span>
+            </label>
+
+            <div class="hp" aria-hidden="true">
+              <label for="gwf-hp-apply">Leave this field blank</label>
+              <input id="gwf-hp-apply" name="gwf_hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send application</button>
+              <span class="form-note">Then this page takes you to the Discord</span>
+            </div>
+          </form>
+
+          <div class="receipt" data-receipt hidden aria-live="polite" tabindex="-1"></div>
+        </div>
+
+        <aside class="side">
+          <div>
+            <h3>What happens next</h3>
+            <ol class="side-steps" style="margin-top:16px">
+              <li><span class="step-num">01</span><div><b>You send the form</b>Your details go straight to the team list. Nothing is published or shared.</div></li>
+              <li><span class="step-num">02</span><div><b>You join the Discord</b>After you submit, this page takes you to the invite. Say hi when you get there.</div></li>
+              <li><span class="step-num">03</span><div><b>A host follows up</b>A current team member reads the list and reaches out in the Discord about where you'd fit.</div></li>
+              <li><span class="step-num">04</span><div><b>You start hosting</b>Reminders, cycles, results. You help run the place from your first cycle.</div></li>
+            </ol>
+          </div>
+          <p class="side-note"><strong>One tip.</strong> Team roles go to people who are already active in the community. Joining the Discord first is the strongest thing you can put on an application.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="shell close-grid">
+      <div>
+        <h2 id="close-title">Either way, the rule is the same.</h2>
+        <p>Drink yo fluids everyone. The Second Cycle is running now, and it would be better with you in it.</p>
+      </div>
+      <div class="close-actions">
+        <a class="btn btn-primary" data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Join the community</a>
+        <a class="btn btn-ghost" href="results.html">See First Cycle results</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <p class="footer-masthead">Galactic Water Federation</p>
+    <div class="footer-grid">
+      <div>
+        <p>GWF is a community that reminds you to drink water. Free, small and honest. No ads, no products, no made-up numbers.</p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="results.html">First Cycle results</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Community</h2>
+        <ul class="footer-links">
+          <li><a data-discord-link href="https://discord.gg/YOUR-INVITE-HERE" target="_blank" rel="noopener">Discord server</a></li>
+          <li><a href="results.html">Winner keys</a></li>
+          <li>Drink yo fluids everyone.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Second Cycle · Galactic Water Federation (GWF)</span>
+      <span>No ads. No payments. Nothing made up.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/water.js?v=9" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

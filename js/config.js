@@ -1,21 +1,24 @@
 /* Galactic Water Federation. Runtime configuration.
    Edit this file, not the HTML.
 
-   1. supabaseUrl: Project Settings -> API -> Project URL
+   1. supabaseUrl: Supabase -> Project Settings -> API -> Project URL
       (https://<project-ref>.supabase.co, no trailing slash).
 
-   2. supabaseAnonKey: Project Settings -> API -> anon / public key.
-      This key is designed to be public. It is only safe because both
-      tables have Row Level Security enabled with insert-only policies.
+   2. supabaseAnonKey: Supabase -> Project Settings -> API -> anon / public key.
+      This key is designed to be public. It is only safe because the table has
+      Row Level Security enabled with an insert-only policy.
       NEVER put a service_role key in this file or anywhere in the browser.
 
-   Leave both blank to run the forms in preview mode: submissions still
-   produce a receipt, but nothing is transmitted. */
+   Leave both blank to run the form in preview mode: it still validates and
+   shows a receipt, but nothing is transmitted.
+
+   The Discord invite link is NOT set here. It lives in the HTML pages as
+   https://discord.gg/YOUR-INVITE-HERE — search the whole project for
+   YOUR-INVITE-HERE and replace every occurrence with your real invite. */
 window.GWF_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: "",
   tables: {
-    applications: "gwf_applications",
-    endowments: "gwf_endowments"
+    applications: "gwf_applications"
   }
 };

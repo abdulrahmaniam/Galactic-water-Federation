@@ -1,9 +1,10 @@
-/* Galactic Water Federation. Shared UI and registry submission. */
+/* Galactic Water Federation. Shared UI and team application submission. */
 (function () {
   "use strict";
 
   var cfg = window.GWF_CONFIG || {};
-  var TABLES = cfg.tables || { applications: "gwf_applications", endowments: "gwf_endowments" };
+  var TABLES = cfg.tables || { applications: "gwf_applications" };
+  var INVITE_PLACEHOLDER = "YOUR-INVITE-HERE";
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
   var $$ = function (selector, root) {
     return Array.prototype.slice.call((root || document).querySelectorAll(selector));
@@ -36,7 +37,7 @@
     });
   }
 
-  /* ---------- registry helpers ---------- */
+  /* ---------- helpers ---------- */
 
   var ready = function () {
     return typeof cfg.supabaseUrl === "string" && cfg.supabaseUrl.trim() !== "" &&
@@ -56,7 +57,7 @@
     }).then(function (response) {
       if (response.ok) return;
       return response.text().then(function (text) {
-        throw new Error(text.slice(0, 200) || "The registry replied with status " + response.status + ".");
+        throw new Error(text.slice(0, 200) || "The list replied with status " + response.status + ".");
       });
     });
   };
@@ -88,6 +89,15 @@
     return handle ? "@" + handle : "";
   };
 
+  /* The invite link lives on each page as an anchor with data-discord-link.
+     Until the placeholder is replaced, the redirect is disabled. */
+  var discordInvite = function () {
+    var link = $("a[data-discord-link]");
+    var url = link ? link.getAttribute("href") : "";
+    if (!url || url.indexOf(INVITE_PLACEHOLDER) !== -1) return "";
+    return url;
+  };
+
   var element = function (tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -117,11 +127,24 @@
     if (options.note) host.appendChild(element("p", "hint", options.note));
 
     var actions = element("div", "receipt-actions");
+
+    if (options.invite) {
+      var jump = element("a", "btn btn-primary", "Continue to Discord");
+      jump.href = options.invite;
+      jump.target = "_blank";
+      jump.rel = "noopener";
+      actions.appendChild(jump);
+    }
+
     var again = element("button", "btn btn-ghost", "Submit another");
     again.type = "button";
     again.addEventListener("click", options.onReset);
     actions.appendChild(again);
     host.appendChild(actions);
+
+    var redirect = element("div", "receipt-redirect");
+    redirect.appendChild(element("p", null, options.redirectNote || ""));
+    host.appendChild(redirect);
 
     host.hidden = false;
   };
@@ -136,10 +159,9 @@
     alert.textContent = message;
   };
 
-  /* ---------- forms ---------- */
+  /* ---------- team application form ---------- */
 
-  $$("[data-gwf-form]").forEach(function (panel) {
-    var kind = panel.getAttribute("data-gwf-form");
+  $$("[data-gwf-form='application']").forEach(function (panel) {
     var form = panel.querySelector("form");
     var receipt = panel.querySelector("[data-receipt]");
     if (!form || !receipt) return;
@@ -147,84 +169,10 @@
     var submit = form.querySelector('button[type="submit"]');
     var submitMarkup = submit ? submit.innerHTML : "";
 
-    var tierButtons = $$(".tier[data-amount]", form);
-    var customField = $("[data-custom-field]", form);
-    var customInput = $("[data-custom-input]", form);
-    var amountInput = $("[data-amount-input]", form);
-    var tierInput = $("[data-tier-input]", form);
-    var amountDisplay = $("[data-amount-display]");
-    var tierDisplay = $("[data-tier-display]");
-    var instrument = $("[data-instrument]", form);
-    var instrumentDisplay = $("[data-instrument-display]");
-    var selected = 500;
-
-    var money = function (value) {
-      return Number(value).toLocaleString("en-US");
-    };
-
-    var setTier = function (button, focus) {
-      if (!button) return;
-
-      tierButtons.forEach(function (other) {
-        other.setAttribute("aria-pressed", other === button ? "true" : "false");
-      });
-
-      var value = button.getAttribute("data-amount");
-      var tierName = button.getAttribute("data-tier");
-
-      if (tierInput) tierInput.value = tierName;
-      if (tierDisplay) tierDisplay.textContent = tierName;
-
-      if (value === "custom") {
-        selected = null;
-        if (customField) customField.hidden = false;
-        if (amountInput) amountInput.value = "";
-        if (customInput) {
-          customInput.required = true;
-          if (focus) customInput.focus();
-        }
-        if (amountDisplay) amountDisplay.textContent = customInput && customInput.value ? money(customInput.value) : "0";
-      } else {
-        selected = Number(value);
-        if (customField) customField.hidden = true;
-        if (customInput) {
-          customInput.required = false;
-          customInput.value = "";
-          customInput.setCustomValidity("");
-        }
-        if (amountInput) amountInput.value = String(selected);
-        if (amountDisplay) amountDisplay.textContent = money(selected);
-      }
-    };
-
-    tierButtons.forEach(function (button) {
-      button.addEventListener("click", function () { setTier(button, false); });
-    });
-
-    if (customInput) {
-      customInput.addEventListener("input", function () {
-        customInput.setCustomValidity("");
-        if (amountDisplay) amountDisplay.textContent = customInput.value ? money(customInput.value) : "0";
-      });
-    }
-
-    if (instrument && instrumentDisplay) {
-      instrument.addEventListener("change", function () {
-        instrumentDisplay.textContent = instrument.value;
-      });
-    }
-
-    if (tierButtons.length) {
-      var preset = tierButtons.filter(function (button) {
-        return button.getAttribute("aria-pressed") === "true";
-      })[0];
-      setTier(preset || tierButtons[0], false);
-    }
-
     var setBusy = function (busy) {
       if (!submit) return;
       submit.disabled = busy;
-      submit.innerHTML = busy ? "Transmitting…" : submitMarkup;
+      submit.innerHTML = busy ? "Sending…" : submitMarkup;
     };
 
     form.addEventListener("submit", function (event) {
@@ -240,83 +188,47 @@
         return String(data.get(name) || "").trim();
       };
 
-      var amount = null;
-
-      if (kind === "endowment") {
-        amount = selected === null ? Number(value("custom_amount")) : selected;
-        if (!isFinite(amount) || amount < 100) {
-          if (customInput) {
-            customInput.setCustomValidity("Enter an endowment of at least 100 credits.");
-            customInput.reportValidity();
-          }
-          return;
-        }
-        if (customInput) customInput.setCustomValidity("");
-        if (amountInput) amountInput.value = String(amount);
-      }
-
-      var row = kind === "application" ? {
+      var row = {
         full_name: value("full_name"),
-        sector: value("sector"),
-        discord_handle: normalizeTag(value("discord_handle")),
-        intake_volume: Number(value("intake_volume")),
-        tier: value("tier")
-      } : {
-        amount: amount,
-        tier: value("endowment_tier"),
-        donor_name: value("donor_name"),
-        billing_email: value("billing_email"),
-        billing_sector: value("billing_sector"),
-        instrument: value("instrument")
+        preferred_name: value("preferred_name"),
+        email: value("email"),
+        discord_handle: normalizeTag(value("discord_handle"))
       };
 
-      var table = kind === "application" ? TABLES.applications : TABLES.endowments;
       var demo = !ready();
       var honeypot = form.querySelector('[name="gwf_hp"]');
+      var invite = discordInvite();
 
       setBusy(true);
 
       var task = (demo || (honeypot && honeypot.value.trim() !== ""))
         ? Promise.resolve()
-        : transmit(table, row);
+        : transmit(TABLES.applications, row);
 
       task.then(function () {
-        var rows = kind === "application" ? [
-          ["Applicant", value("full_name")],
-          ["Sector", value("sector")],
-          ["Registry tag", normalizeTag(value("discord_handle"))],
-          ["Declared intake", Number(value("intake_volume")).toFixed(1) + " L / cycle"],
-          ["Tier", value("tier")],
-          ["Received", stamp()]
-        ] : [
-          ["Endowment", money(amount) + " CR"],
-          ["Manifest", value("endowment_tier")],
-          ["Allocation", "General Fluid Reserve"],
-          ["Instrument", value("instrument")],
-          ["Billing sector", value("billing_sector")],
-          ["Received", stamp()]
-        ];
-
         renderReceipt(receipt, {
-          title: kind === "application" ? "Application registered" : "Endowment registered",
-          status: demo ? "Preview record" : "Transmitted",
+          title: "Application received",
+          status: demo ? "Preview record" : "Saved",
           demo: demo,
-          ref: reference(kind === "application" ? "APP" : "FND"),
-          rows: rows,
+          ref: reference("TEAM"),
+          rows: [
+            ["Name", row.full_name],
+            ["Preferred name", row.preferred_name],
+            ["Email", row.email],
+            ["Discord", row.discord_handle],
+            ["Received", stamp()]
+          ],
           note: demo
-            ? "Preview mode. This record was not transmitted. Add your Supabase project URL and anon key to js/config.js to go live."
-            : (kind === "application"
-              ? "Logged to the GWF registry. The Directorate of Personnel reviews within six cycles."
-              : "Recorded against the General Fluid Reserve. No live currency was processed."),
+            ? "Preview mode. Nothing was saved. Add your Supabase project URL and anon key to js/config.js to go live."
+            : "Saved to the team list. A host will follow up with you in the Discord.",
+          invite: invite,
+          redirectNote: invite
+            ? "This page will take you to the Discord in a few seconds."
+            : "No automatic redirect: the Discord invite link has not been added to this site yet.",
           onReset: function () {
             receipt.hidden = true;
             form.hidden = false;
             form.reset();
-            if (kind === "endowment") {
-              var first = tierButtons[0];
-              if (first) setTier(first, false);
-              if (instrument && instrumentDisplay) instrumentDisplay.textContent = instrument.value;
-            }
             var focusable = form.querySelector("input:not([type=hidden]), select");
             if (focusable) focusable.focus();
           }
@@ -325,8 +237,14 @@
         form.hidden = true;
         receipt.focus();
         form.reset();
+
+        if (invite) {
+          window.setTimeout(function () {
+            window.location.href = invite;
+          }, 6000);
+        }
       }).catch(function (error) {
-        showError(form, "Registry submission failed: " + error.message);
+        showError(form, "Submission failed: " + error.message);
       }).then(function () {
         setBusy(false);
       });
