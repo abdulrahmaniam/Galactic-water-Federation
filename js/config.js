@@ -13,12 +13,14 @@
    shows a receipt, but nothing is transmitted.
 
    The Discord invite link is NOT set here. It lives in the HTML pages as
-   https://discord.gg/YOUR-INVITE-HERE — search the whole project for
-   YOUR-INVITE-HERE and replace every occurrence with your real invite. */
+   https://discord.gg/WuGjeWka9S.
+
+   The live Supabase project uses the gwf_host_applications table
+   (see supabase/schema.sql for the table definition and insert policy). */
 window.GWF_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://wsrdbrmjyqsruydnllrx.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzcmRicm1qeXFzcnV5ZG5sbHJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzY3ODYsImV4cCI6MjEwOTgxMjc4Nn0.eYrRmbwjfKB-Lv2JCjJoaVavbAhFqvTzKL-Jk2EfJjA",
   tables: {
-    applications: "gwf_applications"
+    applications: "gwf_host_applications"
   }
 };

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="gwf-logo-title">
+  <title id="gwf-logo-title">Galactic Water Federation</title>
+  <circle cx="32" cy="32" r="29.5" fill="none" stroke="#79dbe6" stroke-opacity=".45"/>
+  <path d="M32 9.5C39.4 19.3 45 26.1 45 33.4a13 13 0 0 1-26 0c0-7.3 5.6-14.1 13-23.9Z" fill="#eef9fc" fill-opacity=".045" stroke="#eef9fc" stroke-width="1.8"/>
+  <path d="M22.6 39.2c2.6-2.2 5.7-2.2 8.4 0s5.8 2.2 8.4 0" fill="none" stroke="#79dbe6" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
