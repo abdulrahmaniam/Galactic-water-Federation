@@ -1,350 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>View winners | Galactic Water Federation</title>
-<meta name="description" content="The podium of the Galactic Water Federation: three verified hydrators, one glazing line, and winner keys that unlock the good stuff. The announcement, the points, all of it.">
-<meta name="theme-color" content="#030b12">
-<link rel="canonical" href="https://gwf-official.vercel.app/winners">
-<meta property="og:title" content="View winners | GWF">
-<meta property="og:description" content="Three verified hydrators. One leaderboard. Winner keys inside.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Galactic Water Federation">
-<meta property="og:image" content="assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Galactic Water Federation logo: a water droplet with an orbit ring, and the words Drink yo fluids everyone.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="apple-touch-icon" href="assets/logo-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View winners | Galactic Water Federation</title>
+  <meta name="description"
+    content="The podium of the Galactic Water Federation: three verified hydrators, one glazing line, and winner keys that unlock the good stuff. The announcement, the points, all of it.">
+  <meta name="theme-color" content="#030b12">
+  <link rel="canonical" href="https://gwf-official.vercel.app/winners">
+  <meta property="og:title" content="View winners | GWF">
+  <meta property="og:description" content="Three verified hydrators. One leaderboard. Winner keys inside.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Galactic Water Federation">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="The Galactic Water Federation logo: a water droplet with an orbit ring, and the words Drink yo fluids everyone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<canvas class="water-field" id="water-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas class="water-field" id="water-field" aria-hidden="true"></canvas>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html" aria-label="Galactic Water Federation, home">
-      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
-        <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.3"/>
-        <path d="M20 11.5c3.2 4 5.2 6.4 5.2 8.9a5.2 5.2 0 1 1-10.4 0c0-2.5 2-4.9 5.2-8.9Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.1"/>
-        <ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-16 20 20)" stroke="currentColor" stroke-width="1" opacity=".7"/>
-        <circle cx="35.8" cy="14.4" r="1.4" fill="currentColor"/>
-      </svg>
-      <span class="brand-name">Galactic Water Federation</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"></button>
-    <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="index.html">Overview</a>
-      <a href="about.html">About</a>
-      <a href="join.html">Join</a>
-      <a href="results.html">Results</a>
-      <a href="winners.html" aria-current="page">Winners</a>
-    </nav>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Galactic Water Federation, home">
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
+          <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.3" />
+          <path d="M20 11.5c3.2 4 5.2 6.4 5.2 8.9a5.2 5.2 0 1 1-10.4 0c0-2.5 2-4.9 5.2-8.9Z" fill="currentColor"
+            fill-opacity=".25" stroke="currentColor" stroke-width="1.1" />
+          <ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-16 20 20)" stroke="currentColor" stroke-width="1"
+            opacity=".7" />
+          <circle cx="35.8" cy="14.4" r="1.4" fill="currentColor" />
+        </svg>
+        <span class="brand-name">Galactic Water Federation</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+        aria-label="Open navigation"></button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="about.html">About</a>
+        <a href="join.html">Join</a>
 
-<main id="main">
-
-  <div class="page-head">
-    <div class="shell page-head-grid">
-      <div>
-        <h1>View winners</h1>
-        <p class="lead">The cycle is closed. The full announcement ran in the Discord — every participant, every point, including the negative ones. The website, as always, only publishes the podium.</p>
-      </div>
-      <dl class="doc-meta">
-        <div><dt>Cycle</dt><dd>Closed</dd></div>
-        <div><dt>Podium</dt><dd>Final — three only</dd></div>
-        <div><dt>Announcement</dt><dd>Posted in the Discord</dd></div>
-        <div><dt>Winner keys</dt><dd>Required for the good stuff</dd></div>
-      </dl>
+        <a href="winners.html" aria-current="page">Winners</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <section class="section" aria-labelledby="podium-title">
-    <div class="shell">
-      <div class="section-head">
-        <h2 id="podium-title">The podium</h2>
-        <p>Three people. That's the whole leaderboard on purpose. Congratulations to all three — the rest of the field is in the announcement below.</p>
-      </div>
+  <main id="main">
 
-      <table class="standings podium">
-        <caption class="visually-hidden">Podium of the cycle</caption>
-        <thead>
-          <tr>
-            <th scope="col">Rank</th>
-            <th scope="col">Winner</th>
-            <th scope="col" class="num">Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="rank">01</td>
-            <td class="handle"><span class="podium-user">Carpe Diem.</span><span class="podium-name">Nyxarith</span></td>
-            <td class="intake num">10</td>
-          </tr>
-          <tr>
-            <td class="rank">02</td>
-            <td class="handle"><span class="podium-user">flawedshadow</span><span class="podium-name">Shunya</span></td>
-            <td class="intake num">6</td>
-          </tr>
-          <tr>
-            <td class="rank">03</td>
-            <td class="handle"><span class="podium-user">nylon6_6</span><span class="podium-name">[𝙉𝙃−(𝘾𝙃₂)₅−𝘾𝙊]ₙ</span></td>
-            <td class="intake num">5</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="glaze">
-        <blockquote>Elite hydrators, all three — somewhere, a water bottle is bragging about them.</blockquote>
-      </figure>
-
-      <p class="standings-note">Winners — message a host in the Discord for your rewards. Everyone else — better luck next time. Both halves are from the original announcement, and we stand by them.</p>
-    </div>
-  </section>
-
-  <section class="section alt" aria-labelledby="announce-title">
-    <div class="shell">
-      <div class="section-head">
-        <h2 id="announce-title">The announcement, in full</h2>
-        <p>Every participant, every verdict, exactly as it was posted in the Discord. The points column is load-bearing.</p>
-      </div>
-
-      <ol class="announce">
-        <li>
-          <span class="announce-num">01</span>
-          <div>
-            <h3>@Autistic Writer</h3>
-            <p>You get zero points. The water isn't going to drink itself.</p>
-          </div>
-          <span class="announce-pts">0<span>pts</span></span>
-        </li>
-        <li>
-          <span class="announce-num">02</span>
-          <div>
-            <h3>@Nyxarith</h3>
-            <p>For your great response to pings and drinking: 8 points, plus the 2 previous points.</p>
-          </div>
-          <span class="announce-pts">10<span>pts</span></span>
-        </li>
-        <li>
-          <span class="announce-num">03</span>
-          <div>
-            <h3>@Avaliyori</h3>
-            <p>I agree on your point. You get 5 points.</p>
-          </div>
-          <span class="announce-pts">5<span>pts</span></span>
-        </li>
-        <li>
-          <span class="announce-num">04</span>
-          <div>
-            <h3>@<span>[𝙉𝙃−(𝘾𝙃₂)₅−𝘾𝙊]ₙ</span></h3>
-            <p>For your unrelated information you get 1 point. I asked how much you drank, not how much an average person drinks.</p>
-          </div>
-          <span class="announce-pts">1<span>pt</span></span>
-        </li>
-        <li class="is-bottom">
-          <span class="announce-num">05</span>
-          <div>
-            <h3>@Shadow</h3>
-            <p>Gets −1 today, and the previous −1 puts them lowest at −2 points. Someone has to hold the floor down.</p>
-          </div>
-          <span class="announce-pts">−2<span>pts</span></span>
-        </li>
-        <li>
-          <span class="announce-num">06</span>
-          <div>
-            <h3>@Shunya</h3>
-            <p>Gets 4 points for a good amount of water.</p>
-          </div>
-          <span class="announce-pts">4<span>pts</span></span>
-        </li>
-        <li>
-          <span class="announce-num">07</span>
-          <div>
-            <h3>@Jay</h3>
-            <p>Good! You also get 6 points, for being honest.</p>
-          </div>
-          <span class="announce-pts">6<span>pts</span></span>
-        </li>
-      </ol>
-
-      <p class="standings-note">That was everyone who participated. The Federation thanks you all, including the negative territory.</p>
-    </div>
-  </section>
-
-  <section class="section" id="keys" aria-labelledby="keys-title">
-    <div class="shell">
-      <div class="section-head">
-        <h2 id="keys-title">Winner keys</h2>
-        <p>The three winners each received a personal key. Type yours below to open your winners' screen. The key is checked on your device only — it never leaves this page.</p>
-      </div>
-
-      <div class="terminal">
-        <div class="term-bar">
-          <span>GWF winner keys</span>
-          <span class="term-state">Runs on your device</span>
+    <div class="page-head">
+      <div class="shell page-head-grid">
+        <div>
+          <h1>View winners</h1>
+          <p class="lead">The round one of the galactic water federation is now closed. The winners of the first cycle
+            of the Galactic Water Federation are listed below.</p>
         </div>
-        <div class="term-body">
-          <div class="term-readouts">
-            <div class="term-line"><span>Cycle</span><b>Closed</b></div>
-            <div class="term-line"><span>Podium</span><b>Final</b></div>
-            <div class="term-line"><span>Keys issued</span><b>03</b></div>
-            <div class="term-line"><span>Attempts</span><b data-attempts>05 / 05</b></div>
-            <div class="term-line"><span>Key check</span><b>Local only</b></div>
-          </div>
 
-          <form id="key-form" autocomplete="off" novalidate>
-            <label class="key-prompt" for="key">Enter your winner key</label>
-            <div class="key-row">
-              <input id="key" name="key" type="text" maxlength="24" required placeholder="Winner key" aria-describedby="key-status" autocapitalize="characters" spellcheck="false">
-              <button class="btn btn-primary" type="submit" id="key-submit">Unlock</button>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="podium-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="podium-title">The podium</h2>
+          <p>The Winners of Galactic Water Federation round one are:</p>
+        </div>
+
+        <table class="standings podium">
+          <caption class="visually-hidden">Podium of the cycle</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Winner</th>
+              <th scope="col" class="num">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rank">01</td>
+              <td class="handle"><span class="podium-user">Carpe Diem.</span><span class="podium-name">Nyxarith</span>
+              </td>
+              <td class="intake num">10</td>
+            </tr>
+            <tr>
+              <td class="rank">02</td>
+              <td class="handle"><span class="podium-user">flawedshadow</span><span class="podium-name">Shunya</span>
+              </td>
+              <td class="intake num">6</td>
+            </tr>
+            <tr>
+              <td class="rank">03</td>
+              <td class="handle"><span class="podium-user">nylon6_6</span><span
+                  class="podium-name">[𝙉𝙃−(𝘾𝙃₂)₅−𝘾𝙊]ₙ</span></td>
+              <td class="intake num">5</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <figure class="glaze">
+          <blockquote>Elite hydrators, all three — somewhere, a water bottle is bragging about them.</blockquote>
+        </figure>
+
+        <p class="standings-note">Winners — message a host in the Discord for your rewards. Everyone else — better luck
+          next time. Both halves are from the original announcement, and we stand by them.</p>
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="announce-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="announce-title">The announcement, in full</h2>
+          <p>Every participant, every verdict, exactly as it was posted in the Discord. The points column is
+            load-bearing.</p>
+        </div>
+
+        <ol class="announce">
+          <li>
+            <span class="announce-num">01</span>
+            <div>
+              <h3>@Autistic Writer</h3>
+              <p>You get zero points. The water isn't going to drink itself.</p>
             </div>
-            <p class="key-status" id="key-status" role="status" aria-live="polite">Awaiting key. Five attempts per session.</p>
-          </form>
+            <span class="announce-pts">0<span>pts</span></span>
+          </li>
+          <li>
+            <span class="announce-num">02</span>
+            <div>
+              <h3>@Nyxarith</h3>
+              <p>For your great response to pings and drinking: 8 points, plus the 2 previous points.</p>
+            </div>
+            <span class="announce-pts">10<span>pts</span></span>
+          </li>
+          <li>
+            <span class="announce-num">03</span>
+            <div>
+              <h3>@Avaliyori</h3>
+              <p>I agree on your point. You get 5 points.</p>
+            </div>
+            <span class="announce-pts">5<span>pts</span></span>
+          </li>
+          <li>
+            <span class="announce-num">04</span>
+            <div>
+              <h3>@<span>[𝙉𝙃−(𝘾𝙃₂)₅−𝘾𝙊]ₙ</span></h3>
+              <p>For your unrelated information you get 1 point. I asked how much you drank, not how much an average
+                person drinks.</p>
+            </div>
+            <span class="announce-pts">1<span>pt</span></span>
+          </li>
+          <li class="is-bottom">
+            <span class="announce-num">05</span>
+            <div>
+              <h3>@Shadow</h3>
+              <p>Gets −1 today, and the previous −1 puts them lowest at −2 points. Someone has to hold the floor down.
+              </p>
+            </div>
+            <span class="announce-pts">−2<span>pts</span></span>
+          </li>
+          <li>
+            <span class="announce-num">06</span>
+            <div>
+              <h3>@Shunya</h3>
+              <p>Gets 4 points for a good amount of water.</p>
+            </div>
+            <span class="announce-pts">4<span>pts</span></span>
+          </li>
+          <li>
+            <span class="announce-num">07</span>
+            <div>
+              <h3>@Jay</h3>
+              <p>Good! You also get 6 points, for being honest.</p>
+            </div>
+            <span class="announce-pts">6<span>pts</span></span>
+          </li>
+        </ol>
 
-          <p class="locked-note">Keys were handed to the three winners personally, in the Discord. Five attempts, then the panel locks for 30 seconds. Lost yours? Ask a host — politely, you're on a hydration leaderboard.</p>
+        <p class="standings-note">That was everyone who participated. The Federation thanks you all, including the
+          negative territory.</p>
+      </div>
+    </section>
+
+    <section class="section" id="keys" aria-labelledby="keys-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="keys-title">Winner keys</h2>
+        </div>
+
+        <div class="terminal">
+
+          <div class="term-body">
+
+
+            <form id="key-form" autocomplete="off" novalidate>
+              <label class="key-prompt" for="key">Enter your winner key</label>
+              <div class="key-row">
+                <input id="key" name="key" type="text" maxlength="7" required placeholder="Winner key"
+                  aria-describedby="key-status" autocapitalize="characters" spellcheck="false">
+                <button class="btn btn-primary" type="submit" id="key-submit">Unlock</button>
+              </div>
+              <p class="key-status" id="key-status" role="status" aria-live="polite">Awaiting key. Five attempts per session.</p>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="close" aria-labelledby="close-title">
-    <div class="shell close-grid">
-      <div>
-        <h2 id="close-title">The next podium is being hydrated right now.</h2>
-        <p>The next cycle is already running. Join the Discord, drink your fluids, answer your pings, and this page could have your name on it next time.</p>
+    <section class="close" aria-labelledby="close-title">
+      <div class="shell close-grid">
+        <div>
+          <h2 id="close-title">The next podium is being hydrated right now.</h2>
+          <p>The next cycle is already running. Join the Discord, drink your fluids, answer your pings, and this page
+            could have your name on it next time.</p>
+        </div>
+        <div class="close-actions">
+          <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank"
+            rel="noopener">Join the community</a>
+        </div>
       </div>
-      <div class="close-actions">
-        <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank" rel="noopener">Join the community</a>
-        <a class="btn btn-ghost" href="results.html">Past results</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p class="footer-masthead">Galactic Water Federation</p>
+      <div class="footer-grid">
+        <div>
+          <p>GWF is a community that reminds you to drink water. Free, small and honest. No ads, no products, no made-up
+            numbers.</p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="join.html">Join</a></li>
+            <li> </li>
+            <li><a href="winners.html">Winners</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul class="footer-links">
+            <li><a data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank" rel="noopener">Discord
+                server</a></li>
+            <li><a href="winners.html#keys">Winner keys</a></li>
+            <li>Drink yo fluids everyone.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>The winners portal · Galactic Water Federation (GWF)</span>
+         
       </div>
     </div>
-  </section>
+  </footer>
 
-</main>
+  <!-- Winner screens. Each one opens fullscreen when the right key is entered. -->
+  <div class="overlay" id="ov-first" role="dialog" aria-modal="true" aria-labelledby="ov-first-title" hidden>
+    <div class="overlay-bar">
+      <span class="overlay-kicker">GWF · First position · Verified</span>
+      <button class="btn btn-ghost overlay-close" type="button" data-overlay-close>Close</button>
+    </div>
+    <div class="overlay-inner">
+      <h2 id="ov-first-title">You answer pings faster than they arrive.</h2>
+      <p class="overlay-lead">Ten points. Eight for drinking like the hydration department of a space federation, two
+        carried over from previous excellence. The Federation pings, you respond. The bottle calls, you answer. At this
+        point we've stopped asking whether you're a person or a very committed aqueduct.</p>
 
-<footer class="site-footer">
-  <div class="shell">
-    <p class="footer-masthead">Galactic Water Federation</p>
-    <div class="footer-grid">
-      <div>
-        <p>GWF is a community that reminds you to drink water. Free, small and honest. No ads, no products, no made-up numbers.</p>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Points</dt>
+          <dd>10 — a round number for a hydrated mind</dd>
+        </div>
+        <div class="fact">
+          <dt>Pings answered</dt>
+          <dd>All of them</dd>
+        </div>
+        <div class="fact">
+          <dt>Hydration status</dt>
+          <dd>Suspiciously excellent</dd>
+        </div>
+      </dl>
+
+      <p class="no-prize">There's no prize, by the way. You typed a key, a fullscreen page opened, and that was the
+        whole ceremony. What did you expect would happen?</p>
+
+      <div class="overlay-actions">
+        <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank"
+          rel="noopener">Message a host for your reward</a>
+        <button class="btn btn-ghost" type="button" data-overlay-close>Back to the podium</button>
       </div>
-      <div>
-        <h2>Site</h2>
-        <ul class="footer-links">
-          <li><a href="index.html">Overview</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="join.html">Join</a></li>
-          <li><a href="results.html">Results</a></li>
-          <li><a href="winners.html">Winners</a></li>
-        </ul>
+
+      <p class="micro">The key check ran in your browser on the live site — no key left this page. Drink yo fluids everyone.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-second" role="dialog" aria-modal="true" aria-labelledby="ov-second-title" hidden>
+    <div class="overlay-bar">
+      <span class="overlay-kicker">GWF · Second position · Verified</span>
+      <button class="btn btn-ghost overlay-close" type="button" data-overlay-close>Close</button>
+    </div>
+    <div class="overlay-inner">
+      <h2 id="ov-second-title">Named “zero”. Finished second anyway.</h2>
+      <p class="overlay-lead">Shunya literally means zero, and you still outscored almost the entire cycle — six points,
+        a chunk of them awarded specifically for being honest, which on a hydration leaderboard might be the rarest stat
+        in existence. The only flaw in this shadow is that it didn't take first.</p>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>Points</dt>
+          <dd>6 — none of them rounded up</dd>
+        </div>
+        <div class="fact">
+          <dt>Honesty</dt>
+          <dd>Documented</dd>
+        </div>
+        <div class="fact">
+          <dt>Name accuracy</dt>
+          <dd>Debated</dd>
+        </div>
+      </dl>
+
+      <p class="no-prize">There's no prize either. You turned a password into a fullscreen page about your own name.
+        What did you expect would happen?</p>
+
+      <div class="overlay-actions">
+        <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank"
+          rel="noopener">Message a host for your reward</a>
+        <button class="btn btn-ghost" type="button" data-overlay-close>Back to the podium</button>
       </div>
-      <div>
-        <h2>Community</h2>
-        <ul class="footer-links">
-          <li><a data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank" rel="noopener">Discord server</a></li>
-          <li><a href="winners.html#keys">Winner keys</a></li>
-          <li>Drink yo fluids everyone.</li>
-        </ul>
+
+      <p class="micro">The key check ran in your browser on the live site — no key left this page. Drink yo fluids everyone.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-third" role="dialog" aria-modal="true" aria-labelledby="ov-third-title" hidden>
+    <div class="overlay-bar">
+      <span class="overlay-kicker">GWF · Third position · Verified</span>
+      <button class="btn btn-ghost overlay-close" type="button" data-overlay-close>Close</button>
+    </div>
+    <div class="overlay-inner">
+      <h2 id="ov-third-title">We asked how much you drank. You cited polymer science.</h2>
+      <p class="overlay-lead">The average person's intake was never the question. You answered it anyway, in chemistry,
+        and earned exactly one point for commitment to the bit. The other four came from drinking water like a
+        functioning adult, so those stand. Also: your name is literally a waterproof polymer. Checks out.</p>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>Points</dt>
+          <dd>5 — one of them for science</dd>
+        </div>
+        <div class="fact">
+          <dt>Relevance</dt>
+          <dd>Optional</dd>
+        </div>
+        <div class="fact">
+          <dt>Waterproof</dt>
+          <dd>By name</dd>
+        </div>
+      </dl>
+
+      <p class="no-prize">There's no prize. This is it — a fullscreen chemistry joke with your name on it. What did you
+        expect would happen?</p>
+
+      <div class="overlay-actions">
+        <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank"
+          rel="noopener">Message a host for your reward</a>
+        <button class="btn btn-ghost" type="button" data-overlay-close>Back to the podium</button>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <span>The winners portal · Galactic Water Federation (GWF)</span>
-      <span>No ads. No payments. Nothing made up.</span>
+
+      <p class="micro">The key check ran in your browser on the live site — no key left this page. Drink yo fluids everyone.</p>
     </div>
   </div>
-</footer>
 
-<!-- Winner screens. Each one opens fullscreen when the right key is entered. -->
-<div class="overlay" id="ov-first" role="dialog" aria-modal="true" aria-labelledby="ov-first-title" hidden>
-  <div class="overlay-bar">
-    <span class="overlay-kicker">GWF · First position · Verified</span>
-    <button class="btn btn-ghost overlay-close" type="button" data-overlay-close>Close</button>
-  </div>
-  <div class="overlay-inner">
-    <h2 id="ov-first-title">You answer pings faster than they arrive.</h2>
-    <p class="overlay-lead">Ten points. Eight for drinking like the hydration department of a space federation, two carried over from previous excellence. The Federation pings, you respond. The bottle calls, you answer. At this point we've stopped asking whether you're a person or a very committed aqueduct.</p>
-
-    <dl class="facts">
-      <div class="fact"><dt>Points</dt><dd>10 — a round number for a hydrated mind</dd></div>
-      <div class="fact"><dt>Pings answered</dt><dd>All of them</dd></div>
-      <div class="fact"><dt>Hydration status</dt><dd>Suspiciously excellent</dd></div>
-    </dl>
-
-    <p class="no-prize">There's no prize, by the way. You typed a key, a fullscreen page opened, and that was the whole ceremony. What did you expect would happen?</p>
-
-    <div class="overlay-actions">
-      <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank" rel="noopener">Message a host for your reward</a>
-      <button class="btn btn-ghost" type="button" data-overlay-close>Back to the podium</button>
-    </div>
-
-    <p class="micro">The key check ran on your device only — no key left this page. Drink yo fluids everyone.</p>
-  </div>
-</div>
-
-<div class="overlay" id="ov-second" role="dialog" aria-modal="true" aria-labelledby="ov-second-title" hidden>
-  <div class="overlay-bar">
-    <span class="overlay-kicker">GWF · Second position · Verified</span>
-    <button class="btn btn-ghost overlay-close" type="button" data-overlay-close>Close</button>
-  </div>
-  <div class="overlay-inner">
-    <h2 id="ov-second-title">Named “zero”. Finished second anyway.</h2>
-    <p class="overlay-lead">Shunya literally means zero, and you still outscored almost the entire cycle — six points, a chunk of them awarded specifically for being honest, which on a hydration leaderboard might be the rarest stat in existence. The only flaw in this shadow is that it didn't take first.</p>
-
-    <dl class="facts">
-      <div class="fact"><dt>Points</dt><dd>6 — none of them rounded up</dd></div>
-      <div class="fact"><dt>Honesty</dt><dd>Documented</dd></div>
-      <div class="fact"><dt>Name accuracy</dt><dd>Debated</dd></div>
-    </dl>
-
-    <p class="no-prize">There's no prize either. You turned a password into a fullscreen page about your own name. What did you expect would happen?</p>
-
-    <div class="overlay-actions">
-      <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank" rel="noopener">Message a host for your reward</a>
-      <button class="btn btn-ghost" type="button" data-overlay-close>Back to the podium</button>
-    </div>
-
-    <p class="micro">The key check ran on your device only — no key left this page. Drink yo fluids everyone.</p>
-  </div>
-</div>
-
-<div class="overlay" id="ov-third" role="dialog" aria-modal="true" aria-labelledby="ov-third-title" hidden>
-  <div class="overlay-bar">
-    <span class="overlay-kicker">GWF · Third position · Verified</span>
-    <button class="btn btn-ghost overlay-close" type="button" data-overlay-close>Close</button>
-  </div>
-  <div class="overlay-inner">
-    <h2 id="ov-third-title">We asked how much you drank. You cited polymer science.</h2>
-    <p class="overlay-lead">The average person's intake was never the question. You answered it anyway, in chemistry, and earned exactly one point for commitment to the bit. The other four came from drinking water like a functioning adult, so those stand. Also: your name is literally a waterproof polymer. Checks out.</p>
-
-    <dl class="facts">
-      <div class="fact"><dt>Points</dt><dd>5 — one of them for science</dd></div>
-      <div class="fact"><dt>Relevance</dt><dd>Optional</dd></div>
-      <div class="fact"><dt>Waterproof</dt><dd>By name</dd></div>
-    </dl>
-
-    <p class="no-prize">There's no prize. This is it — a fullscreen chemistry joke with your name on it. What did you expect would happen?</p>
-
-    <div class="overlay-actions">
-      <a class="btn btn-primary" data-discord-link href="https://discord.gg/WuGjeWka9S" target="_blank" rel="noopener">Message a host for your reward</a>
-      <button class="btn btn-ghost" type="button" data-overlay-close>Back to the podium</button>
-    </div>
-
-    <p class="micro">The key check ran on your device only — no key left this page. Drink yo fluids everyone.</p>
-  </div>
-</div>
-
-<script src="js/config.js"></script>
-<script src="js/water.js?v=9" defer></script>
-<script src="js/winners.js" defer></script>
-<script src="js/site.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/water.js?v=9" defer></script>
+  <script src="js/winners.js" defer></script>
+  <script src="js/site.js" defer></script>
 </body>
+
 </html>

@@ -1,7 +1,7 @@
 /* Galactic Water Federation. Winners portal: key check + fullscreen reveal.
    Keys are stored as SHA-256 digests (input is trimmed and lowercased before
-   hashing) so the plaintext never appears in the source. The check runs on
-   the visitor's device only — nothing is transmitted. */
+   hashing) so the plaintext never appears in the source. The check runs
+   entirely in the browser, on the live site — nothing is transmitted. */
 (function () {
   "use strict";
 
@@ -14,9 +14,20 @@
   var form = document.getElementById("key-form");
   var input = document.getElementById("key");
   var status = document.getElementById("key-status");
-  var attemptsEl = document.querySelector("[data-attempts]");
 
-  if (!form || !input || !status) return;
+  if (!form || !input) return;
+
+  /* If the status line was edited out of the page, rebuild it so the check
+     can still report what happened (and so a missing element can never
+     silently disable the key check again). */
+  if (!status) {
+    status = document.createElement("p");
+    status.id = "key-status";
+    status.className = "key-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    form.appendChild(status);
+  }
 
   var MAX = 5;
   var LOCK_MS = 30000;
@@ -29,10 +40,6 @@
     status.textContent = message;
     if (state) status.setAttribute("data-state", state);
     else status.removeAttribute("data-state");
-  };
-
-  var setAttempts = function () {
-    if (attemptsEl) attemptsEl.textContent = String(left).padStart(2, "0") + " / 05";
   };
 
   var digest = function (text) {
@@ -58,7 +65,6 @@
       clearInterval(lockTimer);
       lockTimer = null;
       left = MAX;
-      setAttempts();
       input.disabled = false;
       input.focus();
       setStatus("Session restored. Five attempts available.");
@@ -152,7 +158,6 @@
       }
 
       left -= 1;
-      setAttempts();
       input.value = "";
       input.focus();
 
